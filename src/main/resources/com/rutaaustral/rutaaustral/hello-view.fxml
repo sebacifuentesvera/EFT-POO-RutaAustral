@@ -1,16 +1,85 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
-
 <?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.rutaaustral.rutaaustral.HelloController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
-</VBox>
+<BorderPane prefHeight="640.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.rutasur.controller.MainController">
+
+    <!-- ENCABEZADO -->
+    <top>
+        <VBox spacing="6.0">
+            <padding>
+                <Insets bottom="14.0" left="20.0" right="20.0" top="16.0" />
+            </padding>
+            <Label text="Panel Principal · RutaSur">
+                <font>
+                    <javafx.scene.text.Font size="20.0" />
+                </font>
+            </Label>
+            <Separator />
+        </VBox>
+    </top>
+
+    <!-- CONTENIDO CENTRAL: BÚSQUEDA, FILTRO Y TABLA -->
+    <center>
+        <VBox spacing="12.0">
+            <padding>
+                <Insets bottom="10.0" left="20.0" right="20.0" top="6.0" />
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <Label text="Buscar:" />
+                <TextField fx:id="txtBuscar" prefWidth="320.0" promptText="Buscar por identificador o entidad relacionada..." HBox.hgrow="ALWAYS" />
+
+                <Label text="Tipo:" />
+                <ComboBox fx:id="cmbFiltroTipo" prefWidth="200.0" />
+            </HBox>
+
+            <TableView fx:id="tblElementos" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" prefWidth="130.0" text="Identificador" />
+                    <TableColumn fx:id="colTipo" prefWidth="150.0" text="Tipo" />
+                    <TableColumn fx:id="colEntidad" prefWidth="260.0" text="Entidad Relacionada" />
+                    <TableColumn fx:id="colEstado" prefWidth="150.0" text="Estado" />
+                    <TableColumn fx:id="colValor" prefWidth="170.0" text="Valor Calculado" />
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                </columnResizePolicy>
+            </TableView>
+        </VBox>
+    </center>
+
+    <!-- PIE: BOTONES DE ACCIÓN E INDICADORES -->
+    <bottom>
+        <VBox spacing="10.0">
+            <padding>
+                <Insets bottom="18.0" left="20.0" right="20.0" top="8.0" />
+            </padding>
+            <Separator />
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <Button fx:id="btnNuevo" onAction="#handleNuevo" text="Nuevo" />
+                <Button fx:id="btnEditar" onAction="#handleEditar" text="Editar" />
+                <Button fx:id="btnEliminar" onAction="#handleEliminar" text="Eliminar" />
+
+                <Region HBox.hgrow="ALWAYS" />
+
+                <Label fx:id="lblTotalRegistros" text="Total elementos: 0" />
+                <Label text="|" />
+                <Label fx:id="lblSumaValores" text="Suma valor calculado: \$0" />
+            </HBox>
+        </VBox>
+    </bottom>
+
+</BorderPane>
