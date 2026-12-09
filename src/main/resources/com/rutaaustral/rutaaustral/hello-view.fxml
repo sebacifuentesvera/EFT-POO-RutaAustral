@@ -16,7 +16,6 @@
 
 <BorderPane prefHeight="640.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.rutasur.controller.MainController">
 
-    <!-- ENCABEZADO -->
     <top>
         <VBox spacing="6.0">
             <padding>
@@ -31,7 +30,6 @@
         </VBox>
     </top>
 
-    <!-- CONTENIDO CENTRAL: BÚSQUEDA, FILTRO Y TABLA -->
     <center>
         <VBox spacing="12.0">
             <padding>
@@ -61,7 +59,6 @@
         </VBox>
     </center>
 
-    <!-- PIE: BOTONES DE ACCIÓN E INDICADORES -->
     <bottom>
         <VBox spacing="10.0">
             <padding>
