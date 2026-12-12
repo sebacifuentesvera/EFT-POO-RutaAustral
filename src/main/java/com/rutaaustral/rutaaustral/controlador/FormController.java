@@ -1,169 +1,100 @@
-package com.rutaaustral.rutaaustral.controlador;
+<?xml version="1.0" encoding="UTF-8"?>
 
-import com.rutaaustral.rutaaustral.modelo.*;
-import com.rutaaustral.rutaaustral.persistencia.ArriendoRepository;
-import javafx.fxml.FXML;
-import javafx.scene.control.*;
-import javafx.stage.Stage;
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
 
-public class FormController {
+<VBox prefWidth="520.0" spacing="12.0" xmlns="http://javafx.com" xmlns:fx="http://javafx.com" fx:controller="com.rutaaustral.rutaaustral.controlador.FormController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
 
-    @FXML private Label lblTitulo;
-    @FXML private ComboBox<String> cmbTipo;
-    @FXML private TextField txtCodigo;
-    @FXML private DatePicker dpFecha;
-    @FXML private TextField txtDias;
-    @FXML private ComboBox<String> cmbSucursal;
-    @FXML private ComboBox<String> cmbEstado;
+    <Label fx:id="lblTitulo" text="Registro de Arriendo · RutaAustral">
+        <font><Font size="18.0" /></font>
+    </Label>
+    <Separator />
 
-    @FXML private CheckBox chkNuevoCliente;
-    @FXML private ComboBox<Cliente> cmbCliente;
-    @FXML private TextField txtRut;
-    @FXML private TextField txtNombre;
-    @FXML private TextField txtTelefono;
+    <GridPane hgap="10.0" vgap="10.0">
+        <columnConstraints>
+            <ColumnConstraints prefWidth="150.0" />
+            <ColumnConstraints hgrow="ALWAYS" />
+        </columnConstraints>
 
-    @FXML private TextField txtCapacidad;
-    @FXML private ComboBox<String> cmbTemporada;
-    @FXML private TextField txtLargo;
-    @FXML private ComboBox<Integer> cmbPlazas;
-    @FXML private ComboBox<Integer> cmbAro;
-    @FXML private ComboBox<String> cmbTipoBici;
-    @FXML private Label lblError;
+        <Label text="Tipo de Equipo:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+        <ComboBox fx:id="cmbTipo" prefWidth="300.0" GridPane.rowIndex="0" GridPane.columnIndex="1" />
 
-    private final ArriendoRepository repo = new ArriendoRepository();
-    private Arriendo arriendoEditar;
+        <Label text="Código (CA/KY/BI + 4):" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+        <TextField fx:id="txtCodigo" promptText="Ej: CA0005" GridPane.rowIndex="1" GridPane.columnIndex="1" />
 
-    @FXML
-    public void initialize() {
-        cmbTipo.getItems().addAll("CARPA", "KAYAK", "BICICLETA");
-        cmbSucursal.getItems().addAll("Puerto Varas", "Pucón", "Coyhaique");
-        cmbEstado.getItems().addAll("Reservado", "Entregado", "Devuelto", "Revisado");
-        cmbTemporada.getItems().addAll("tres estaciones", "cuatro estaciones");
-        cmbPlazas.getItems().addAll(1, 2);
-        cmbAro.getItems().addAll(16, 20, 26, 29);
-        cmbTipoBici.getItems().addAll("urbana", "montaña", "eléctrica");
+        <Label text="Fecha de Retiro:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+        <DatePicker fx:id="dpFecha" prefWidth="300.0" GridPane.rowIndex="2" GridPane.columnIndex="1" />
 
-        cargarClientes();
+        <Label text="Días de Arriendo:" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+        <TextField fx:id="txtDias" promptText="1 a 30" GridPane.rowIndex="3" GridPane.columnIndex="1" />
 
-        cmbTipo.valueProperty().addListener((obs, oldVal, newVal) -> actualizarCamposPorTipo(newVal));
-        chkNuevoCliente.selectedProperty().addListener((obs, oldVal, isNuevo) -> actualizarModoCliente(isNuevo));
+        <Label text="Sucursal:" GridPane.rowIndex="4" GridPane.columnIndex="0" />
+        <ComboBox fx:id="cmbSucursal" prefWidth="300.0" GridPane.rowIndex="4" GridPane.columnIndex="1" />
 
-        cmbTipo.setValue("CARPA");
-        actualizarModoCliente(false);
-    }
+        <Label text="Estado:" GridPane.rowIndex="5" GridPane.columnIndex="0" />
+        <ComboBox fx:id="cmbEstado" prefWidth="300.0" GridPane.rowIndex="5" GridPane.columnIndex="1" />
+    </GridPane>
 
-    private void cargarClientes() {
-        try {
-            cmbCliente.getItems().setAll(repo.obtenerClientes());
-        } catch (Exception e) {
-            lblError.setText("Error cargando clientes: " + e.getMessage());
-        }
-    }
+    <Separator />
+    <Label text="Datos del Cliente" style="-fx-font-weight: bold;" />
+    <CheckBox fx:id="chkNuevoCliente" text="Registrar nuevo cliente" />
 
-    private void actualizarCamposPorTipo(String tipo) {
-        boolean esCarpa = "CARPA".equals(tipo);
-        boolean esKayak = "KAYAK".equals(tipo);
-        boolean esBici = "BICICLETA".equals(tipo);
+    <GridPane hgap="10.0" vgap="8.0">
+        <columnConstraints>
+            <ColumnConstraints prefWidth="150.0" />
+            <ColumnConstraints hgrow="ALWAYS" />
+        </columnConstraints>
 
-        txtCapacidad.setDisable(!esCarpa);
-        cmbTemporada.setDisable(!esCarpa);
+        <Label text="Cliente Existente:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+        <ComboBox fx:id="cmbCliente" prefWidth="300.0" GridPane.rowIndex="0" GridPane.columnIndex="1" />
 
-        txtLargo.setDisable(!esKayak);
-        cmbPlazas.setDisable(!esKayak);
+        <Label text="RUT Nuevo Cliente:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+        <TextField fx:id="txtRut" promptText="Ej: 15432198-7" GridPane.rowIndex="1" GridPane.columnIndex="1" />
 
-        cmbAro.setDisable(!esBici);
-        cmbTipoBici.setDisable(!esBici);
-    }
+        <Label text="Nombre Completo:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+        <TextField fx:id="txtNombre" promptText="Ej: Ana Pérez" GridPane.rowIndex="2" GridPane.columnIndex="1" />
 
-    private void actualizarModoCliente(boolean esNuevo) {
-        cmbCliente.setDisable(esNuevo);
-        txtRut.setDisable(!esNuevo);
-        txtNombre.setDisable(!esNuevo);
-        txtTelefono.setDisable(!esNuevo);
-    }
+        <Label text="Teléfono (9 dígitos):" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+        <TextField fx:id="txtTelefono" promptText="Ej: 912345678" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+    </GridPane>
 
-    public void setArriendoEditar(Arriendo arriendo) {
-        this.arriendoEditar = arriendo;
-        if (arriendo != null) {
-            lblTitulo.setText("Editar Arriendo · " + arriendo.getCodigo());
-            txtCodigo.setText(arriendo.getCodigo());
-            txtCodigo.setDisable(true);
-            cmbTipo.setValue(arriendo.getTipoEquipo());
-            dpFecha.setValue(arriendo.getFechaRetiro());
-            txtDias.setText(String.valueOf(arriendo.getDiasArriendo()));
-            cmbSucursal.setValue(arriendo.getSucursal());
-            cmbEstado.setValue(arriendo.getEstado());
+    <Separator />
+    <Label text="Datos Específicos del Equipo" style="-fx-font-weight: bold;" />
 
-            cmbCliente.getItems().stream()
-                    .filter(c -> c.getRut().equals(arriendo.getCliente().getRut()))
-                    .findFirst()
-                    .ifPresent(cmbCliente::setValue);
+    <GridPane hgap="10.0" vgap="8.0">
+        <columnConstraints>
+            <ColumnConstraints prefWidth="150.0" />
+            <ColumnConstraints hgrow="ALWAYS" />
+        </columnConstraints>
 
-            if (arriendo instanceof Carpa) {
-                Carpa c = (Carpa) arriendo;
-                txtCapacidad.setText(String.valueOf(c.getCapacidadPersonas()));
-                cmbTemporada.setValue(c.getTemporada());
-            } else if (arriendo instanceof Kayak) {
-                Kayak k = (Kayak) arriendo;
-                txtLargo.setText(String.valueOf(k.getLargoMetros()));
-                cmbPlazas.setValue(k.getPlazas());
-            } else if (arriendo instanceof Bicicleta) {
-                Bicicleta b = (Bicicleta) arriendo;
-                cmbAro.setValue(b.getAro());
-                cmbTipoBici.setValue(b.getTipoBicicleta());
-            }
-        }
-    }
+        <Label text="Carpa - Capacidad (1-8):" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+        <TextField fx:id="txtCapacidad" GridPane.rowIndex="0" GridPane.columnIndex="1" />
 
-    @FXML
-    private void handleGuardar() {
-        lblError.setText("");
-        try {
-            Cliente cliente;
-            if (chkNuevoCliente.isSelected()) {
-                cliente = new Cliente(txtRut.getText(), txtNombre.getText(), txtTelefono.getText());
-            } else {
-                cliente = cmbCliente.getValue();
-                if (cliente == null) throw new IllegalArgumentException("Selecciona un cliente o marca registrar uno nuevo.");
-            }
+        <Label text="Carpa - Temporada:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+        <ComboBox fx:id="cmbTemporada" prefWidth="300.0" GridPane.rowIndex="1" GridPane.columnIndex="1" />
 
-            String codigo = txtCodigo.getText().trim().toUpperCase();
-            int dias = Integer.parseInt(txtDias.getText().trim());
-            String tipo = cmbTipo.getValue();
+        <Label text="Kayak - Largo (2.5-5.5m):" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+        <TextField fx:id="txtLargo" GridPane.rowIndex="2" GridPane.columnIndex="1" />
 
-            Arriendo nuevo;
-            if ("CARPA".equals(tipo)) {
-                int cap = Integer.parseInt(txtCapacidad.getText().trim());
-                nuevo = new Carpa(codigo, dpFecha.getValue(), dias, cmbSucursal.getValue(), cmbEstado.getValue(), cliente, cap, cmbTemporada.getValue());
-            } else if ("KAYAK".equals(tipo)) {
-                double largo = Double.parseDouble(txtLargo.getText().trim().replace(",", "."));
-                if (cmbPlazas.getValue() == null) throw new IllegalArgumentException("Selecciona las plazas del kayak.");
-                nuevo = new Kayak(codigo, dpFecha.getValue(), dias, cmbSucursal.getValue(), cmbEstado.getValue(), cliente, largo, cmbPlazas.getValue());
-            } else {
-                if (cmbAro.getValue() == null) throw new IllegalArgumentException("Selecciona el aro de la bicicleta.");
-                nuevo = new Bicicleta(codigo, dpFecha.getValue(), dias, cmbSucursal.getValue(), cmbEstado.getValue(), cliente, cmbAro.getValue(), cmbTipoBici.getValue());
-            }
+        <Label text="Kayak - Plazas (1 o 2):" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+        <ComboBox fx:id="cmbPlazas" prefWidth="300.0" GridPane.rowIndex="3" GridPane.columnIndex="1" />
 
-            if (arriendoEditar == null) {
-                repo.registrarArriendo(nuevo);
-            } else {
-                repo.actualizarArriendo(nuevo);
-            }
-            cerrarVentana();
-        } catch (NumberFormatException e) {
-            lblError.setText("Revisa que los campos numéricos (días, capacidad o largo) tengan números válidos.");
-        } catch (Exception e) {
-            lblError.setText(e.getMessage());
-        }
-    }
+        <Label text="Bici - Aro:" GridPane.rowIndex="4" GridPane.columnIndex="0" />
+        <ComboBox fx:id="cmbAro" prefWidth="300.0" GridPane.rowIndex="4" GridPane.columnIndex="1" />
 
-    @FXML
-    private void handleCancelar() {
-        cerrarVentana();
-    }
+        <Label text="Bici - Tipo:" GridPane.rowIndex="5" GridPane.columnIndex="0" />
+        <ComboBox fx:id="cmbTipoBici" prefWidth="300.0" GridPane.rowIndex="5" GridPane.columnIndex="1" />
+    </GridPane>
 
-    private void cerrarVentana() {
-        Stage stage = (Stage) txtCodigo.getScene().getWindow();
-        stage.close();
-    }
-}
+    <Label fx:id="lblError" textFill="RED" wrapText="true" />
+
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <Button onAction="#handleCancelar" text="Cancelar" />
+        <Button onAction="#handleGuardar" text="Guardar" style="-fx-font-weight: bold;" />
+    </HBox>
+</VBox>
